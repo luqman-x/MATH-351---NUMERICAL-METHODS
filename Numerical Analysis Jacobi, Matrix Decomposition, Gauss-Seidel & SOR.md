@@ -10,9 +10,9 @@ Jacobi, Gauss-Seidel and SOR all solve Ax = b by guessing a solution and improvi
 
 **The one idea behind all three methods: splitting.** Write A = M − N with M easy to invert. Then:
 
-```latex
+$$
 Ax = b \;\Longleftrightarrow\; Mx = Nx + b \;\Longrightarrow\; x^{(k+1)} = M^{-1}N\,x^{(k)} + M^{-1}b = T\,x^{(k)} + c
-```
+$$
 
 The matrix T = M⁻¹N is the **iteration matrix**. Everything about convergence is decided by T. The three methods differ only in the choice of M:
 
@@ -24,9 +24,9 @@ The matrix T = M⁻¹N is the **iteration matrix**. Everything about convergence
 
 **Notation used in this guide (check your lecturer's convention):**
 
-```latex
+$$
 A = D - L - U
-```
+$$
 
 D is the diagonal of A. L is the NEGATIVE of the strictly lower part, U is the NEGATIVE of the strictly upper part. Many textbooks instead write A = L + D + U with L, U taking A's own signs. The methods are identical; only the signs inside the formulas flip, so always check which one your notes use.
 
@@ -38,11 +38,11 @@ Two different decompositions appear in this topic. Do not confuse them.
 
 For the 3×3 matrix with entries a\_ij:
 
-```latex
+$$
 D=\begin{pmatrix}a_{11}&0&0\\0&a_{22}&0\\0&0&a_{33}\end{pmatrix},\quad
 L=-\begin{pmatrix}0&0&0\\a_{21}&0&0\\a_{31}&a_{32}&0\end{pmatrix},\quad
 U=-\begin{pmatrix}0&a_{12}&a_{13}\\0&0&a_{23}\\0&0&0\end{pmatrix}
-```
+$$
 
 This is just a way of cutting A into three pieces. It is not a factorisation (A is a SUM here, not a product). Requirement: every a\_ii ≠ 0 so that D⁻¹ exists. If a diagonal entry is zero, swap rows first.
 
@@ -52,10 +52,10 @@ A = LU with L unit lower triangular (1s on the diagonal) and U upper triangular.
 
 **Doolittle formulas** (L has the 1s):
 
-```latex
+$$
 u_{ij}=a_{ij}-\sum_{k=1}^{i-1}l_{ik}u_{kj}\quad(j\ge i),\qquad
 l_{ij}=\frac{1}{u_{jj}}\Big(a_{ij}-\sum_{k=1}^{j-1}l_{ik}u_{kj}\Big)\quad(i>j)
-```
+$$
 
 **Crout** puts the 1s on U instead. **Cholesky** applies only to symmetric positive definite A: A = L Lᵀ, with l\_jj = √(a\_jj − Σ l\_jk²).
 
@@ -63,10 +63,10 @@ l_{ij}=\frac{1}{u_{jj}}\Big(a_{ij}-\sum_{k=1}^{j-1}l_{ik}u_{kj}\Big)\quad(i>j)
 
 Row ops: l₂₁ = 4/2 = 2, l₃₁ = 8/2 = 4. After eliminating column 1 the 2×2 block is \[\[1,1\],\[3,5\]\], so l₃₂ = 3/1 = 3, and the last pivot is 5 − 3·1 = 2.
 
-```latex
+$$
 L=\begin{pmatrix}1&0&0\\2&1&0\\4&3&1\end{pmatrix},\qquad
 U=\begin{pmatrix}2&1&1\\0&1&1\\0&0&2\end{pmatrix}
-```
+$$
 
 Check: row 3 of LU = 4·(2,1,1) + 3·(0,1,1) + (0,0,2) = (8,7,9) ✓.
 
@@ -84,15 +84,15 @@ Forward: y₁ = 4, y₂ = 10 − 2·4 = 2, y₃ = 24 − 4·4 − 3·2 = 2. Back
 
 **Component form:**
 
-```latex
+$$
 x_i^{(k+1)}=\frac{1}{a_{ii}}\Big(b_i-\sum_{j\ne i}a_{ij}\,x_j^{(k)}\Big),\qquad i=1,\dots,n
-```
+$$
 
 **Matrix form.** Put M = D, N = L + U in Dx = (L+U)x + b:
 
-```latex
+$$
 x^{(k+1)}=T_J\,x^{(k)}+c_J,\qquad T_J=D^{-1}(L+U),\quad c_J=D^{-1}b
-```
+$$
 
 (With A = L + D + U conventions this reads T\_J = −D⁻¹(L+U).)
 
@@ -100,15 +100,15 @@ x^{(k+1)}=T_J\,x^{(k)}+c_J,\qquad T_J=D^{-1}(L+U),\quad c_J=D^{-1}b
 
 **Worked example.** Solve, starting from x⁽⁰⁾ = (0,0,0):
 
-```latex
+$$
 4x_1-x_2+x_3=7,\qquad 4x_1-8x_2+x_3=-21,\qquad -2x_1+x_2+5x_3=15
-```
+$$
 
 The exact solution is (2, 4, 3). Rearrange:
 
-```latex
+$$
 x_1=\frac{7+x_2-x_3}{4},\qquad x_2=\frac{21+4x_1+x_3}{8},\qquad x_3=\frac{15+2x_1-x_2}{5}
-```
+$$
 
 Iteration 1: x₁ = 7/4 = 1.75, x₂ = 21/8 = 2.625, x₃ = 15/5 = 3. Iteration 2 (uses 1.75, 2.625, 3): x₁ = (7+2.625−3)/4 = 1.65625; x₂ = (21+7+3)/8 = 3.875; x₃ = (15+3.5−2.625)/5 = 3.175.
 
@@ -131,15 +131,15 @@ It is converging to (2, 4, 3) but slowly: each sweep reduces the error by roughl
 
 **Component form:**
 
-```latex
+$$
 x_i^{(k+1)}=\frac{1}{a_{ii}}\Big(b_i-\sum_{j<i}a_{ij}\,x_j^{(k+1)}-\sum_{j>i}a_{ij}\,x_j^{(k)}\Big)
-```
+$$
 
 **Matrix form.** Take M = D − L (lower triangle with diagonal), N = U:
 
-```latex
+$$
 (D-L)\,x^{(k+1)}=U\,x^{(k)}+b\;\Longrightarrow\;x^{(k+1)}=T_{GS}\,x^{(k)}+c_{GS},\quad T_{GS}=(D-L)^{-1}U,\quad c_{GS}=(D-L)^{-1}b
-```
+$$
 
 Unlike Jacobi, the ORDER of the equations matters, so changing it changes T\_GS and the convergence.
 
@@ -165,15 +165,15 @@ Compare with Jacobi at k = 4: (1.9906, 3.9484, 3.0000). Gauss-Seidel's x₂ is a
 
 **Component form:**
 
-```latex
+$$
 x_i^{(k+1)}=(1-\omega)\,x_i^{(k)}+\frac{\omega}{a_{ii}}\Big(b_i-\sum_{j<i}a_{ij}x_j^{(k+1)}-\sum_{j>i}a_{ij}x_j^{(k)}\Big)
-```
+$$
 
 **Matrix form.** Multiply Dx = (L+U)x + b by ω and add (1−ω)Dx to both sides:
 
-```latex
+$$
 (D-\omega L)\,x^{(k+1)}=\big[(1-\omega)D+\omega U\big]x^{(k)}+\omega b,\qquad T_\omega=(D-\omega L)^{-1}\big[(1-\omega)D+\omega U\big]
-```
+$$
 
 **What ω does:**
 
@@ -186,9 +186,9 @@ x_i^{(k+1)}=(1-\omega)\,x_i^{(k)}+\frac{\omega}{a_{ii}}\Big(b_i-\sum_{j<i}a_{ij}
 
 **Optimal ω.** For a consistently ordered matrix (e.g. tridiagonal) that is SPD, with μ = ρ(T\_J):
 
-```latex
+$$
 \omega_{opt}=\frac{2}{1+\sqrt{1-\mu^{2}}},\qquad \rho(T_{\omega_{opt}})=\omega_{opt}-1
-```
+$$
 
 **Worked example.** Solve 4x₁ + 3x₂ = 24, 3x₁ + 4x₂ − x₃ = 30, −x₂ + 4x₃ = −24 from x⁽⁰⁾ = (1,1,1) with ω = 1.25. Exact solution: (3, 4, −5).
 
@@ -215,9 +215,9 @@ Iteration 1:
 
 **Fundamental theorem.** The iteration converges for EVERY starting vector if and only if the spectral radius is below 1:
 
-```latex
+$$
 \rho(T)=\max_i|\lambda_i(T)|<1
-```
+$$
 
 Smaller ρ means faster convergence. Roughly, the error shrinks by a factor ρ per sweep, so reducing it by 10⁻ᵍ needs about m / (−log₁₀ ρ) sweeps.
 
@@ -236,9 +236,9 @@ These are sufficient, not necessary. A matrix that is not diagonally dominant ca
 
 **Stopping criteria and error estimate.** If ‖T‖ < 1:
 
-```latex
+$$
 \|x^{(k)}-x^*\|\le \frac{\|T\|}{1-\|T\|}\,\|x^{(k)}-x^{(k-1)}\|\quad\text{and}\quad \|x^{(k)}-x^*\|\le \frac{\|T\|^k}{1-\|T\|}\,\|x^{(1)}-x^{(0)}\|
-```
+$$
 
 The second form tells you in advance how many iterations guarantee a given accuracy.
 
@@ -260,9 +260,9 @@ For A = \[\[4,3,0\],\[3,4,−1\],\[0,−1,4\]\], b = (24, 30, −24): (a) Find T
 
 (a) D = 4I, so T\_J = D⁻¹(L+U) = −(1/4)·(off-diagonal part of A):
 
-```latex
+$$
 T_J=\begin{pmatrix}0&-3/4&0\\-3/4&0&1/4\\0&1/4&0\end{pmatrix},\qquad \det(\lambda I-T_J)=\lambda^3-\lambda\Big(\tfrac{9}{16}+\tfrac{1}{16}\Big)=\lambda\Big(\lambda^2-\tfrac{10}{16}\Big)
-```
+$$
 
 Eigenvalues 0, ±√10/4, so ρ(T\_J) = 0.7906.
 
@@ -270,9 +270,9 @@ Eigenvalues 0, ±√10/4, so ρ(T\_J) = 0.7906.
 
 (c) A is symmetric, tridiagonal, and positive definite (leading minors 4, 7, 24 are all positive). So the formula applies:
 
-```latex
+$$
 \omega_{opt}=\frac{2}{1+\sqrt{1-10/16}}=\frac{2}{1+0.6124}=1.2404,\qquad \rho(T_{\omega_{opt}})=\omega_{opt}-1=0.2404
-```
+$$
 
 (d) Need ρᵏ ≤ 10⁻⁶, so k ≥ 6 / (−log₁₀ ρ) = 13.8155 / (−ln ρ):
 
@@ -294,20 +294,20 @@ For 4x₁ − x₂ + x₃ = 7, 4x₁ − 8x₂ + x₃ = −21, −2x₁ + x₂ +
 
 (b) With D = diag(4, −8, 5), L = \[\[0,0,0\],\[−4,0,0\],\[2,−1,0\]\], U = \[\[0,1,−1\],\[0,0,−1\],\[0,0,0\]\]:
 
-```latex
+$$
 T_J=\begin{pmatrix}0&0.25&-0.25\\0.5&0&0.125\\0.4&-0.2&0\end{pmatrix},\;
 c_J=\begin{pmatrix}1.75\\2.625\\3\end{pmatrix};\qquad
 T_{GS}=\begin{pmatrix}0&0.25&-0.25\\0&0.125&0\\0&0.075&-0.1\end{pmatrix},\;
 c_{GS}=\begin{pmatrix}1.75\\3.5\\3\end{pmatrix}
-```
+$$
 
 T\_GS is triangular, so its eigenvalues are its diagonal: 0, 0.125, −0.1. Hence ρ(T\_GS) = 0.125. For T\_J, ρ = 0.335 (not the square, because this matrix is not tridiagonal / consistently ordered).
 
 (c) ‖T\_J‖∞ = max row sum of |entries| = max(0.5, 0.625, 0.6) = 0.625. First step: x⁽¹⁾ = c\_J, so ‖x⁽¹⁾ − x⁽⁰⁾‖∞ = 3. Use the a priori bound:
 
-```latex
+$$
 \frac{0.625^{k}}{1-0.625}\cdot 3 = 8(0.625)^k<10^{-4}\;\Rightarrow\;k>\frac{\ln(1.25\times10^{-5})}{\ln 0.625}=24.02
-```
+$$
 
 So **k = 25 iterations guarantee it.** (In practice far fewer are needed, since the bound is pessimistic and ρ = 0.335.)
 
@@ -317,21 +317,21 @@ For A = \[\[2,−1\],\[−1,2\]\]: (a) Find T\_ω. (b) Find the range of ω for 
 
 **Solution.** D = 2I, L = \[\[0,0\],\[1,0\]\], U = \[\[0,1\],\[0,0\]\].
 
-```latex
+$$
 D-\omega L=\begin{pmatrix}2&0\\-\omega&2\end{pmatrix},\;
 (D-\omega L)^{-1}=\frac14\begin{pmatrix}2&0\\\omega&2\end{pmatrix},\;
 (1-\omega)D+\omega U=\begin{pmatrix}2(1-\omega)&\omega\\0&2(1-\omega)\end{pmatrix}
-```
+$$
 
-```latex
+$$
 T_\omega=\begin{pmatrix}1-\omega&\omega/2\\ \omega(1-\omega)/2&\ \omega^2/4+1-\omega\end{pmatrix}
-```
+$$
 
 det T\_ω = (1−ω)² and trace T\_ω = 2 − 2ω + ω²/4. Eigenvalues solve:
 
-```latex
+$$
 \lambda^2-\Big(2-2\omega+\tfrac{\omega^2}{4}\Big)\lambda+(1-\omega)^2=0
-```
+$$
 
 Check ω = 1: λ² − λ/4 = 0 gives λ = 0, 1/4, so ρ(T\_GS) = 1/4 = ρ(T\_J)², since ρ(T\_J) = 1/2 ✓.
 
@@ -377,13 +377,13 @@ This is the standard answer to "Is Gauss-Seidel always better than Jacobi?": no.
 
 **Key formulas to memorise:**
 
-```latex
+$$
 \rho(T)<1\iff\text{convergence};\qquad \rho(T_{GS})=\rho(T_J)^2;\qquad \omega_{opt}=\frac{2}{1+\sqrt{1-\rho(T_J)^2}};\qquad \rho(T_{\omega_{opt}})=\omega_{opt}-1
-```
+$$
 
-```latex
+$$
 \text{Sweeps for error reduction }10^{-m}:\;k\approx\frac{m\ln 10}{-\ln\rho}
-```
+$$
 
 **Mistakes that cost marks:**
 
